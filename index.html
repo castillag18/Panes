@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ventas de Pan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Panaderia</p>
+          <h1>Ventas de Pan</h1>
+        </div>
+        <button class="icon-button" id="seedDataButton" type="button" title="Cargar ejemplo">
+          +
+        </button>
+      </header>
+
+      <nav class="tabs" aria-label="Vistas principales">
+        <button class="tab active" type="button" data-view="saleView">Vender</button>
+        <button class="tab" type="button" data-view="summaryView">Totales</button>
+        <button class="tab" type="button" data-view="settingsView">Datos</button>
+      </nav>
+
+      <section id="saleView" class="view active" aria-labelledby="saleTitle">
+        <div class="section-heading">
+          <h2 id="saleTitle">Nueva venta</h2>
+          <span id="saleCount" class="badge">0 ventas</span>
+        </div>
+
+        <form id="saleForm" class="panel">
+          <label class="field">
+            <span>Cliente</span>
+            <select id="clientSelect" required></select>
+          </label>
+
+          <div class="line-items">
+            <div class="line-items-head">
+              <span>Panes</span>
+              <button id="addBreadButton" class="text-button" type="button">Agregar</button>
+            </div>
+            <div id="itemsList" class="items-list"></div>
+          </div>
+
+          <div class="total-strip">
+            <span>Total venta</span>
+            <strong id="currentSaleTotal">$0</strong>
+          </div>
+
+          <button class="primary-button" type="submit">Guardar venta</button>
+        </form>
+
+        <div class="recent">
+          <div class="section-heading compact">
+            <h2>Ultimas ventas</h2>
+            <button id="clearLastSaleButton" class="ghost-button" type="button">Deshacer</button>
+          </div>
+          <div id="recentSales" class="recent-list"></div>
+        </div>
+      </section>
+
+      <section id="summaryView" class="view" aria-labelledby="summaryTitle">
+        <div class="section-heading">
+          <h2 id="summaryTitle">Totales por persona</h2>
+          <button id="settleAllButton" class="danger-button" type="button">Paz y salvo</button>
+        </div>
+        <div id="summaryList" class="summary-list"></div>
+      </section>
+
+      <section id="settingsView" class="view" aria-labelledby="settingsTitle">
+        <div class="section-heading">
+          <h2 id="settingsTitle">Clientes y panes</h2>
+        </div>
+
+        <div class="panel stack">
+          <form id="clientForm" class="inline-form">
+            <label class="field grow">
+              <span>Nuevo cliente</span>
+              <input id="clientName" type="text" placeholder="Ej. Maria" autocomplete="off" />
+            </label>
+            <button class="secondary-button" type="submit">Crear</button>
+          </form>
+          <div id="clientList" class="chip-list"></div>
+        </div>
+
+        <div class="panel stack">
+          <form id="breadForm" class="inline-form two-cols">
+            <label class="field grow">
+              <span>Pan</span>
+              <input id="breadName" type="text" placeholder="Ej. Aliñado" autocomplete="off" />
+            </label>
+            <label class="field price-field">
+              <span>Precio</span>
+              <input id="breadPrice" type="number" min="0" step="50" placeholder="500" />
+            </label>
+            <button class="secondary-button" type="submit">Crear</button>
+          </form>
+          <div id="breadList" class="data-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
